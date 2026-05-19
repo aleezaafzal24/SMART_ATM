@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART ATM</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <h4 class="last">Thank you for choosing SMART ATM!</h4>
+    <script>
+         var pin= "superhero";
+        var balance = 10000;
+
+        var enteredPin = prompt("enter your pin ");
+        if (enteredPin == pin) {
+
+             var option;
+
+            while (option != 4) {
+                option = +prompt("select the operation you want to perform:" +
+                    "\n1. Check Balance \n " + "2. Withdraw \n " + "3. Deposit \n " + "4. Exit \n\n " +
+                    " (for balance check type 1 , for withdraw type 2 , for deposit type 3 , and  for exit type 4 ) ");
+                    if (option === 1)
+                    {
+                        alert("your balance is " + balance) ;
+                    }
+                    else if (option === 2)
+                    {
+                        var amountToWithdraw = +prompt("enter the amount you want to withdraw") ;
+                        if (amountToWithdraw > balance) {
+                            alert ("Insufficient balance") ;}
+                            else {
+                                balance = balance - amountToWithdraw ;
+                                alert ("you have withdrawn " + amountToWithdraw + ". and your new balance is " + balance) ;
+
+                            }
+
+                    }
+                    else if (option === 3){
+                        var depositAmount = +prompt ("enter the amount you want to deposit") ;
+                        balance = balance + depositAmount ;
+                        alert ("you have deposited " + depositAmount + ". And your new balance is " + balance) ;
+                    }
+                    else if (option === 4) {
+                        alert ("Thank you for using our ATM. Goodbye!") ;
+
+                    }
+                     else {
+                        alert ("Invalid option. Please try again.") ;
+                    }
+    }
+}
+        else {
+            alert ("Incorrect pin. Try again !.") ;
+          
+        }
+
+
+
+    </script>
+</body>
+</html>
